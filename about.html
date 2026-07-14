@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Pleasant Tours</title>
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .about-hero {
+            height: 35vh;
+            background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)),
+                url("beach-2.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 90px;
+        }
+
+        .about-hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+        }
+
+        /* Main */
+
+        .about-container {
+            width: 80%;
+            margin: 59px auto;
+        }
+
+        .about-title {
+            font-size: 35px;
+            font-family: Georgia, serif;
+            color: #111;
+            margin-bottom: 25px;
+        }
+
+        .about-subtitle {
+            font-size: 42px;
+            font-family: Georgia, serif;
+            color: #111;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        .about-text-p {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+
+        /* Mission */
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .about-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+            border-top: 5px solid #ff8b38;
+        }
+
+        .about-card h3 {
+            color: #17324d;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* FAQ */
+
+        .about-faq {
+            margin-top: 70px;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 45px;
+            color: #17324d;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff8b38;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+        }
+
+
+        .faq-item h3 {
+            color: #0b253f;
+            margin-bottom: 10px;
+        }
+
+        .faq-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        @media(max-width:576px) {
+
+            .about-hero h1 {
+                font-size: 28px;
+            }
+
+            .about-title {
+                font-size: 30px;
+            }
+
+            .about-subtitle {
+                font-size: 30px;
+            }
+
+            .about-text-p {
+                font-size: 17px;
+            }
+
+            .faq-title {
+                font-size: 35px;
+            }
+
+            .about-container {
+                width: 92%;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html"><img src="logo.png" alt="Pleasant Tours"></a>
+            </div>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html" class="active">About</a></li>
+                        <li class="dropdown">
+                            <a href="package.html">Packages</a>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-menu-inner"></div>
+                                <a href="category-adventure.html">Adventure</a>
+                                <a href="category-beach.html">Beach</a>
+                                <a href="category-hillstations.html">Hill Stations</a>
+                                <a href="category-fortspalaces.html">Forts / Palaces</a>
+                                <a href="category-family.html">Family</a>
+                                <a href="category-honeymoon.html">Honeymoon</a>
+                                <a href="category-wildlife.html">Wildlife</a>
+                                <a href="category-religious.html">Religious</a>
+                            </div>
+                        </li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <a href="contact.html" class="btn">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+
+    <section class="about-hero">
+
+        <div>
+
+            <h1>About Pleasant Tours</h1>
+
+            <p>Your Gateway to Unforgettable Journeys</p>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <div class="about-container">
+
+        <h1 class="about-title">About Us</h1>
+
+        <p class="about-text-p">
+            Welcome to Pleasant Tours&mdash;your trusted travel partner for discovering the beauty of Pakistan and
+            destinations around the world. We believe that every journey should create unforgettable memories, whether
+            you're traveling with family, friends, or colleagues.
+        </p>
+
+        <p class="about-text-p">
+            Our experienced team carefully plans each trip to ensure comfort, safety, and affordability. From
+            transportation and accommodation to sightseeing and local experiences, we handle every detail so you can
+            simply enjoy your adventure.
+        </p>
+
+        <h2 class="about-subtitle">Who We Are</h2>
+
+        <p class="about-text-p">
+            Pleasant Tours is a dedicated travel company passionate about helping people explore breathtaking
+            landscapes, historical landmarks, and vibrant cultures. We specialize in creating customized travel
+            experiences that match your interests and budget.
+        </p>
+
+        <p class="about-text-p">
+            Our mission is to provide excellent customer service, reliable travel solutions, and memorable journeys that
+            inspire people to discover new places with confidence.
+        </p>
+
+        <!-- Mission -->
+
+        <h2 class="about-subtitle">Our Mission, Vision & Values</h2>
+
+        <div class="about-cards">
+
+            <div class="about-card">
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To provide safe, affordable, and memorable travel experiences with exceptional customer service.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To become one of Pakistan's leading travel companies by delivering quality tours and trusted travel
+                    services.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>Our Values</h3>
+
+                <p>
+                    Integrity, professionalism, customer satisfaction, innovation, and a passion for travel guide
+                    everything we do.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ -->
+
+        <section class="about-faq">
+
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+
+                <h3>1. What makes Pakistan a unique travel destination?</h3>
+
+                <p>
+                    Pakistan offers majestic mountains, lush valleys, historical landmarks, beautiful lakes, deserts,
+                    and warm hospitality. Every region has its own unique culture and natural beauty.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>2. Is it safe to travel to Pakistan?</h3>
+
+                <p>
+                    Yes. Many tourist destinations are safe and attract thousands of visitors every year. Pleasant Tours
+                    works with experienced guides and trusted transport providers to ensure a safe journey.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>3. How can I customize my travel itinerary?</h3>
+
+                <p>
+                    Simply contact our team with your destination, travel dates, budget, and interests. We'll create a
+                    personalized itinerary designed specifically for you.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>4. What types of tours do you offer?</h3>
+
+                <p>
+                    We offer Family Tours, Honeymoon Packages, Northern Pakistan Tours, Adventure Tours, Corporate
+                    Tours, Educational Trips, Cultural Tours, and Customized Holiday Packages.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>5. What should I pack for my trip to Pakistan?</h3>
+
+                <p>
+                    Pack comfortable clothes, walking shoes, a valid ID or passport, medicines, sunscreen, sunglasses, a
+                    power bank, chargers, and warm clothes if you're visiting northern areas.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>6. How can I stay informed about travel updates and news related to Pakistan?</h3>
+
+                <p>
+                    Follow Pleasant Tours on social media, subscribe to our newsletter, or visit our website regularly
+                    for the latest travel news, destination guides, and exclusive offers.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="newsletter">
+        <h2>Subscribe To Our Newsletter</h2>
+        <input type="email" placeholder="Enter Your Email">
+        <button id="newsletterBtn">Subscribe</button>
+    </section>
+
+    <footer>
+
+        <p>&copy; 2026 Pleasant Tours | All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

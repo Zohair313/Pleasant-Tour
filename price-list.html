@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price List | Pleasant Tours</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .price-list-hero {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('beech-1.png') center/cover no-repeat;
+            height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .price-list-hero h1 { font-size: 40px; margin-bottom: 10px; }
+        .price-list-hero p { font-size: 16px; opacity: 0.9; }
+        .price-table-full { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+        .price-table-full th, .price-table-full td { padding: 14px 18px; border: 1px solid #ddd; text-align: left; }
+        .price-table-full thead th { background: #2F8F83; color: #fff; font-weight: 600; }
+        .price-table-full tbody tr:nth-child(even) { background: #f9f9f9; }
+        .price-table-full tbody tr:hover { background: #e8f5f0; }
+        .price-section { padding: 40px 10%; }
+        .download-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: #2F8F83; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+        .download-btn:hover { background: #267066; }
+        .section-title { text-align: center; margin-bottom: 30px; }
+        .section-title h2 { font-size: 28px; color: #2F8F83; }
+        .note { font-size: 14px; color: #666; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html"><img src="logo.png" alt="Pleasant Tours"></a>
+            </div>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li class="dropdown">
+                            <a href="package.html">Packages</a>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-menu-inner"></div>
+                                <a href="category-adventure.html">Adventure</a>
+                                <a href="category-beach.html">Beach</a>
+                                <a href="category-hillstations.html">Hill Stations</a>
+                                <a href="category-fortspalaces.html">Forts / Palaces</a>
+                                <a href="category-family.html">Family</a>
+                                <a href="category-honeymoon.html">Honeymoon</a>
+                                <a href="category-wildlife.html">Wildlife</a>
+                                <a href="category-religious.html">Religious</a>
+                            </div>
+                        </li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <a href="contact.html" class="btn">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="price-list-hero">
+        <div>
+            <h1>Tour Price List 2026</h1>
+            <p>Complete pricing for all our tour packages — download or print for your reference</p>
+        </div>
+    </section>
+
+    <section class="price-section">
+        <div class="section-title">
+            <h2>All Tour Packages — Price List</h2>
+        </div>
+
+        <table class="price-table-full">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tour Package</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Persons</th>
+                    <th>Price (PKR)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><a href="hunza.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Hunza Valley Tour</a></td>
+                    <td>Adventure</td>
+                    <td>5 Days / 4 Nights</td>
+                    <td>4</td>
+                    <td>75,000</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><a href="skardu.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Skardu Adventure</a></td>
+                    <td>Adventure</td>
+                    <td>4 Days / 3 Nights</td>
+                    <td>4</td>
+                    <td>55,000</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><a href="swat.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Swat Valley Tour</a></td>
+                    <td>Adventure</td>
+                    <td>4 Days / 3 Nights</td>
+                    <td>4</td>
+                    <td>45,000</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><a href="fairy-meadows.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Fairy Meadows Trek</a></td>
+                    <td>Adventure</td>
+                    <td>5 Days / 4 Nights</td>
+                    <td>4</td>
+                    <td>65,000</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><a href="neelum.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Neelum Valley Tour</a></td>
+                    <td>Adventure</td>
+                    <td>5 Days / 4 Nights</td>
+                    <td>4</td>
+                    <td>60,000</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><a href="murree.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Murree Hill Station</a></td>
+                    <td>Hill Station</td>
+                    <td>3 Days / 2 Nights</td>
+                    <td>4</td>
+                    <td>28,000</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><a href="category-beach.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Karachi Beach Tour</a></td>
+                    <td>Beach</td>
+                    <td>3 Days / 2 Nights</td>
+                    <td>4</td>
+                    <td>35,000</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><a href="category-beach.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Gwadar Beach Tour</a></td>
+                    <td>Beach</td>
+                    <td>4 Days / 3 Nights</td>
+                    <td>4</td>
+                    <td>55,000</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><a href="category-family.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Family Holiday Package</a></td>
+                    <td>Family</td>
+                    <td>5 Days / 4 Nights</td>
+                    <td>6</td>
+                    <td>85,000</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><a href="category-honeymoon.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Honeymoon Package</a></td>
+                    <td>Honeymoon</td>
+                    <td>5 Days / 4 Nights</td>
+                    <td>2</td>
+                    <td>90,000</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><a href="category-wildlife.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Wildlife Safari Tour</a></td>
+                    <td>Wildlife</td>
+                    <td>4 Days / 3 Nights</td>
+                    <td>4</td>
+                    <td>50,000</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><a href="category-religious.html" style="color:#2F8F83; text-decoration:none; font-weight:600;">Religious Tour</a></td>
+                    <td>Religious</td>
+                    <td>3 Days / 2 Nights</td>
+                    <td>4</td>
+                    <td>30,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="note">* Prices are subject to change. Contact us for seasonal offers and group discounts.</p>
+        <p class="note">* All packages include transport, hotel accommodation, and guided tours unless specified otherwise.</p>
+
+        <div style="text-align:center;">
+            <button class="download-btn" onclick="window.print()">
+                <i class="fa-solid fa-download"></i> Download / Print Price List
+            </button>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Subscribe To Our Newsletter</h2>
+        <input type="email" placeholder="Enter Your Email">
+        <button>Subscribe</button>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Pleasant Tours</h3>
+                <p>Providing unforgettable trips & experiences with family, friends and couples around the world.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="package.html">Packages</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>+92 300 1234567</p>
+                <p><a href="mailto:info@pleasanttours.com">info@pleasanttours.com</a></p>
+                <p>Karachi, Pakistan</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Pleasant Tours. All Rights Reserved.</div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

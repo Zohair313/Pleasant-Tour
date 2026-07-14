@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunza Valley Tour | Pleasant Tours</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.pkg-hero {
+    height: 50vh;
+    background: linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("beech-1.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding-top: 90px;
+}
+.pkg-hero h1 { font-size: 50px; margin-bottom: 10px; }
+.pkg-hero p { font-size: 18px; color: #ddd; }
+
+.pkg-detail { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }
+
+.pkg-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 50px;
+}
+.pkg-overview img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+.pkg-info h2 { color: #2F8F83; margin-bottom: 15px; font-size: 32px; }
+.pkg-info .price { font-size: 28px; color: #FF8C42; font-weight: 700; margin-bottom: 15px; }
+.pkg-info .rating { color: #f3b338; font-size: 18px; margin-bottom: 15px; }
+.pkg-meta {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.pkg-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+    font-size: 15px;
+}
+.pkg-meta i { color: #2F8F83; }
+
+.pkg-section { margin-bottom: 40px; }
+.pkg-section h3 {
+    font-size: 24px;
+    color: #17324d;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #2F8F83;
+    display: inline-block;
+}
+.pkg-section p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.itinerary-list { list-style: none; }
+.itinerary-list li {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border-left: 4px solid #2F8F83;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #444;
+}
+.itinerary-list li strong {
+    color: #2F8F83;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 16px;
+}
+
+.inclusion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.inclusion-box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+}
+.inclusion-box h4 {
+    color: #2F8F83;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+.inclusion-box ul { list-style: none; }
+.inclusion-box ul li {
+    padding: 6px 0;
+    color: #555;
+    font-size: 14px;
+}
+.inclusion-box ul li::before {
+    margin-right: 8px;
+    font-size: 12px;
+}
+.included li::before { content: "\2713"; color: #2F8F83; }
+.excluded li::before { content: "\2717"; color: #e74c3c; }
+
+.pkg-cta {
+    text-align: center;
+    background: linear-gradient(135deg, #2F8F83, #38d0d8);
+    padding: 50px 30px;
+    border-radius: 16px;
+    color: #fff;
+    margin-top: 40px;
+}
+.pkg-cta h2 { margin-bottom: 10px; font-size: 28px; }
+.pkg-cta p { margin-bottom: 25px; opacity: 0.9; }
+
+@media (max-width: 768px) {
+    .pkg-overview { grid-template-columns: 1fr; }
+    .inclusion-grid { grid-template-columns: 1fr; }
+    .pkg-hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo">
+<a href="index.html"><img src="logo.png" alt="Pleasant Tours"></a>
+</div>
+<div class="nav-right">
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li class="dropdown">
+    <a href="package.html" class="active">Packages</a>
+    <div class="dropdown-menu">
+        <div class="dropdown-menu-inner"></div>
+        <a href="category-adventure.html">Adventure</a>
+        <a href="category-beach.html">Beach</a>
+        <a href="category-hillstations.html">Hill Stations</a>
+        <a href="category-fortspalaces.html">Forts / Palaces</a>
+        <a href="category-family.html">Family</a>
+        <a href="category-honeymoon.html">Honeymoon</a>
+        <a href="category-wildlife.html">Wildlife</a>
+        <a href="category-religious.html">Religious</a>
+    </div>
+</li>
+<li><a href="products.html">Products</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<a href="contact.html" class="btn">Book Now</a>
+</div>
+</div>
+</header>
+
+<section class="pkg-hero">
+<div>
+<h1>Hunza Valley Tour</h1>
+<p>Discover the breathtaking beauty of Hunza Valley</p>
+</div>
+</section>
+
+<div class="pkg-detail">
+
+<div class="pkg-overview">
+<img src="beech-1.png" alt="Hunza Valley">
+<div class="pkg-info">
+<h2>Hunza Valley Tour</h2>
+<div class="price">PKR 65,000 / person</div>
+<div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0</div>
+<div class="pkg-meta">
+<span><i class="fa-solid fa-location-dot"></i> Hunza Valley, Gilgit-Baltistan</span>
+<span><i class="fa-solid fa-clock"></i> 5 Days / 4 Nights</span>
+<span><i class="fa-solid fa-users"></i> 4 Persons</span>
+<span><i class="fa-solid fa-calendar"></i> Year Round</span>
+</div>
+<p>Hunza Valley is one of the most stunning destinations in Pakistan, surrounded by majestic snow-capped mountains, crystal-clear lakes, and ancient forts. This tour takes you through the heart of Gilgit-Baltistan for an unforgettable experience.</p>
+<a href="contact.html" class="btn" style="margin-top:20px;">Book This Tour</a>
+</div>
+</div>
+
+<div class="pkg-section">
+<h3>Tour Itinerary</h3>
+<ul class="itinerary-list">
+<li><strong>Day 1: Islamabad to Gilgit</strong> Early morning flight from Islamabad to Gilgit (scenic 1-hour flight). Transfer to hotel. Evening visit to Gilgit Bazaar. Overnight in Gilgit.</li>
+<li><strong>Day 2: Gilgit to Hunza</strong> Drive to Hunza Valley (2.5 hours). Visit Baltit Fort and Altit Fort. Explore Karimabad town. Overnight in Hunza.</li>
+<li><strong>Day 3: Hunza Full Day</strong> Visit Attabad Lake, Passu Cones, and the famous suspension bridge. Excursion to Eagle's Nest for panoramic views. Overnight in Hunza.</li>
+<li><strong>Day 4: Excursion to Khunjerab Pass</strong> Day trip to Khunjerab Pass (4,693m) - the highest paved international border crossing. Visit the China-Pakistan border marker. Return to Hunza. Overnight in Hunza.</li>
+<li><strong>Day 5: Hunza to Gilgit to Islamabad</strong> Morning departure. Drive back to Gilgit. Flight to Islamabad. Tour ends.</li>
+</ul>
+</div>
+
+<div class="pkg-section">
+<h3>What's Included & Excluded</h3>
+<div class="inclusion-grid">
+<div class="inclusion-box">
+<h4>Included</h4>
+<ul class="included">
+<li>Luxury hotel accommodation (4 nights)</li>
+<li>Daily breakfast</li>
+<li>Air-conditioned transport throughout</li>
+<li>Professional tour guide</li>
+<li>All sightseeing as per itinerary</li>
+<li>Airport transfers</li>
+</ul>
+</div>
+<div class="inclusion-box">
+<h4>Excluded</h4>
+<ul class="excluded">
+<li>Airfare (Islamabad-Gilgit-Islamabad)</li>
+<li>Lunch and dinner</li>
+<li>Personal expenses</li>
+<li>Travel insurance</li>
+<li>Tips for guide and driver</li>
+<li>Any meals not mentioned</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="pkg-cta">
+<h2>Ready to Explore Hunza?</h2>
+<p>Book now and experience the magic of Hunza Valley with Pleasant Tours.</p>
+<a href="itineraries/hunza-itinerary.html" class="btn" style="background:#fff;color:#2F8F83;margin-right:10px;">Download Itinerary</a>
+<a href="contact.html" class="btn">Book Hunza Valley Tour</a>
+</div>
+
+</div>
+
+<section class="newsletter">
+<h2>Subscribe To Our Newsletter</h2>
+<input type="email" placeholder="Enter Your Email">
+<button id="newsletterBtn">Subscribe</button>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>Pleasant Tours</h3>
+<p>We provide unforgettable travel experiences with professional service, affordable prices, and exciting destinations across Pakistan.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="package.html">Packages</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h3>Contact</h3>
+<p>+92 300 1234567</p>
+<p><a href="mailto:info@pleasanttours.com">info@pleasanttours.com</a></p>
+<p>Karachi, Pakistan</p>
+</div>
+</div>
+<div class="copyright">&copy; 2026 Pleasant Tours. All Rights Reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

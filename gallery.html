@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Pleasant Tours</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.gallery-hero {
+    height: 40vh;
+    background: linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("beach-3.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding-top: 90px;
+}
+.gallery-hero h1 { font-size: 45px; margin-bottom: 10px; }
+.gallery-hero p { font-size: 18px; color: #ddd; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+    transition: .3s;
+    position: relative;
+}
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.7));
+    color: #fff;
+    padding: 20px 15px 15px;
+    font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo">
+<a href="index.html"><img src="logo.png" alt="Pleasant Tours"></a>
+</div>
+<div class="nav-right">
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li class="dropdown">
+    <a href="package.html">Packages</a>
+    <div class="dropdown-menu">
+        <div class="dropdown-menu-inner"></div>
+        <a href="category-adventure.html">Adventure</a>
+        <a href="category-beach.html">Beach</a>
+        <a href="category-hillstations.html">Hill Stations</a>
+        <a href="category-fortspalaces.html">Forts / Palaces</a>
+        <a href="category-family.html">Family</a>
+        <a href="category-honeymoon.html">Honeymoon</a>
+        <a href="category-wildlife.html">Wildlife</a>
+        <a href="category-religious.html">Religious</a>
+    </div>
+</li>
+<li><a href="products.html">Products</a></li>
+<li><a href="gallery.html" class="active">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<a href="contact.html" class="btn">Book Now</a>
+</div>
+</div>
+</header>
+
+<section class="gallery-hero">
+<div>
+<h1>Photo Gallery</h1>
+<p>Explore the beauty of Pakistan through our lens.</p>
+</div>
+</section>
+
+<section class="categories" style="padding: 60px 10%;">
+<div class="section-title">
+<h2>Our Gallery</h2>
+</div>
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<img src="beech-1.png" alt="Scenic View">
+<div class="gallery-caption">Scenic Destination</div>
+</div>
+
+<div class="gallery-item">
+<img src="beach-2.png" alt="Beach View">
+<div class="gallery-caption">Beach Paradise</div>
+</div>
+
+<div class="gallery-item">
+<img src="beach-3.png" alt="Nature View">
+<div class="gallery-caption">Natural Beauty</div>
+</div>
+
+<div class="gallery-item">
+<img src="logo.png" alt="Pleasant Tours">
+<div class="gallery-caption">Our Brand</div>
+</div>
+
+</div>
+</section>
+
+<section class="newsletter">
+<h2>Subscribe To Our Newsletter</h2>
+<input type="email" placeholder="Enter Your Email">
+<button id="newsletterBtn">Subscribe</button>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>Pleasant Tours</h3>
+<p>We provide unforgettable travel experiences with professional service, affordable prices, and exciting destinations across Pakistan.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="package.html">Packages</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h3>Contact</h3>
+<p>+92 300 1234567</p>
+<p><a href="mailto:info@pleasanttours.com">info@pleasanttours.com</a></p>
+<p>Karachi, Pakistan</p>
+</div>
+</div>
+<div class="copyright">&copy; 2026 Pleasant Tours. All Rights Reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
