@@ -27,6 +27,18 @@
         .btn-print:hover { background: #267a70; }
         .footer-note { text-align: center; margin-top: 20px; color: #999; font-size: 12px; }
         @media print { .btn-print { display: none; } body { background: #fff; } .container { box-shadow: none; padding: 15px; } }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 22px; }
+            .info-bar { flex-direction: column; gap: 10px; padding: 10px; }
+            .info-bar strong { font-size: 16px; }
+            .day { padding: 12px; }
+            .day h3 { font-size: 15px; }
+            .day p { font-size: 13px; }
+            h2 { font-size: 18px; }
+            .btn-print { width: 100%; font-size: 15px; padding: 14px; }
+            a[href="../swat.html"] { display: block; text-align: center; margin: 15px 0 0; }
+        }
     </style>
 </head>
 <body>
@@ -82,8 +94,25 @@
         </div>
 
         <a href="../swat.html" style="display:inline-block;margin:20px 10px 0;padding:10px 20px;background:#2F8F83;color:#fff;text-decoration:none;border-radius:8px;font-size:14px;">Back to Tour Details</a>
-        <button class="btn-print" onclick="window.print()">Download / Print PDF</button>
+        <button class="btn-print">Download / Print Word</button>
         <div class="footer-note">For bookings, contact us at <a href="mailto:info@pleasanttours.com" style="color:#2F8F83;">info@pleasanttours.com</a> or call +92 300 1234567</div>
     </div>
+    <script>
+        document.querySelector('.btn-print').addEventListener('click', function(e) {
+            e.preventDefault();
+            var content = document.querySelector('.container').innerHTML;
+            var styles = document.querySelector('style').outerHTML;
+            var fullHTML = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' + styles + '</head><body>' + content + '</body></html>';
+            var blob = new Blob(['\ufeff', fullHTML], { type: 'application/msword' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'Swat_Valley_Tour_Itinerary.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+    </script>
 </body>
 </html>

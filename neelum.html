@@ -190,19 +190,19 @@
             opacity: 0.9;
         }
 
-        @media (max-width: 768px) {
-            .pkg-overview {
-                grid-template-columns: 1fr;
-            }
-
-            .inclusion-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pkg-hero h1 {
-                font-size: 32px;
-            }
-        }
+@media (max-width: 768px) {
+    .pkg-overview { grid-template-columns: 1fr; }
+    .inclusion-grid { grid-template-columns: 1fr; }
+    .pkg-hero h1 { font-size: 30px; }
+    .pkg-hero { min-height: 30vh; height: auto; padding-top: 80px; }
+    .pkg-cta .btn { display: block; width: 100%; margin: 8px 0; text-align: center; }
+    .pkg-cta { padding: 30px 15px; }
+    .pkg-cta h2 { font-size: 22px; }
+    .pkg-detail { padding: 30px 12px; }
+    .pkg-info h2 { font-size: 26px; }
+    .pkg-info .price { font-size: 22px; }
+    .itinerary-list li { padding: 12px 15px; font-size: 13px; }
+}
     </style>
 </head>
 
@@ -221,7 +221,7 @@
                         <li class="dropdown">
                             <a href="package.html" class="active">Packages</a>
                             <div class="dropdown-menu">
-                                <div class="dropdown-menu-inner"></div>
+
                                 <a href="category-adventure.html">Adventure</a>
                                 <a href="category-beach.html">Beach</a>
                                 <a href="category-hillstations.html">Hill Stations</a>
@@ -349,10 +349,10 @@
                 <a href="contact.html">Contact</a>
             </div>
             <div>
-<h3>Contact</h3>
-<p>+92 300 1234567</p>
-<p><a href="mailto:info@pleasanttours.com">info@pleasanttours.com</a></p>
-<p>Karachi, Pakistan</p>
+                <h3>Contact</h3>
+                <p>+92 300 1234567</p>
+                <p><a href="mailto:info@pleasanttours.com">info@pleasanttours.com</a></p>
+                <p>Karachi, Pakistan</p>
             </div>
         </div>
         <div class="copyright">&copy; 2026 Pleasant Tours. All Rights Reserved.</div>

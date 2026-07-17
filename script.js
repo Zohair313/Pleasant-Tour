@@ -1,262 +1,218 @@
+// preloader hide after load
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        var preloader = document.getElementById("preloader");
+        if (preloader) {
+            preloader.style.display = "none";
+        }
+    }, 2500);
+});
 
-// ================= PRELOADER =================
-window.addEventListener("load", function () {
-    var preloader = document.getElementById("preloader");
-    if (preloader) {
-        setTimeout(function () {
-            preloader.style.opacity = "0";
-            preloader.style.visibility = "hidden";
-        }, 2500);
+// header background change on scroll
+var header = document.querySelector("header");
+window.addEventListener("scroll", function() {
+    if (header) {
+        if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
     }
 });
 
-
-// ================= HEADER SCROLL EFFECT =================
-var header = document.querySelector("header");
-
-if (header) {
-    window.addEventListener("scroll", function () {
-        if (window.scrollY > 50) {
-            header.style.background = "rgba(34, 213, 229, 0.797)";
-            header.style.backdropFilter = "blur(10px)";
-            header.style.boxShadow = "0 10px 30px rgba(0,0,0,.2)";
-        } else {
-            header.style.background = "transparent";
-            header.style.boxShadow = "none";
-        }
-    });
-}
-
-
-// ================= HERO IMAGE SLIDESHOW =================
+// hero slideshow
 var hero = document.querySelector(".hero");
-
 if (hero) {
-    var images = [
-        "beech-1.png",
-        "beach-2.png",
-        "beach-3.png"
-    ];
+    var slides = ["beech-1.png", "beach-2.png", "beach-3.png"];
+    var slideIndex = 0;
 
-    var current = 0;
-
-    function changeHero() {
-        current++;
-        if (current >= images.length) {
-            current = 0;
+    setInterval(function() {
+        slideIndex++;
+        if (slideIndex >= slides.length) {
+            slideIndex = 0;
         }
-        hero.style.background =
-            "url('" + images[current] + "') center/cover no-repeat";
-    }
-
-    setInterval(changeHero, 5000);
+        hero.style.background = "url('" + slides[slideIndex] + "') center/cover no-repeat";
+    }, 5000);
 }
 
-
-// ================= COUNTER ANIMATION =================
-var counters = document.querySelectorAll(".why-grid h3");
-
-if (counters.length > 0) {
-    function animateCounter(counter) {
-        var target = counter.innerText;
-        var number = parseInt(target.replace(/\D/g, ""));
-        var suffix = target.replace(/[0-9]/g, "");
-        var count = 0;
-        var speed = number / 100;
-
-        var update = function () {
-            if (count < number) {
-                count += speed;
-                counter.innerText = Math.ceil(count) + suffix;
-                requestAnimationFrame(update);
-            } else {
-                counter.innerText = target;
-            }
-        };
-
-        update();
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(function (counter) {
-        observer.observe(counter);
-    });
-}
-
-
-// ================= HAMBURGER MENU =================
+// hamburger menu toggle
 var hamburger = document.getElementById("hamburger");
 var navMenu = document.querySelector("nav ul");
 
-if (hamburger && navMenu) {
-    hamburger.addEventListener("click", function () {
-        hamburger.classList.toggle("active");
+if (hamburger) {
+    hamburger.addEventListener("click", function() {
         navMenu.classList.toggle("active");
+        hamburger.classList.toggle("active");
     });
 
-    // Close menu when a link is clicked
-    navMenu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-            hamburger.classList.remove("active");
+    // close menu when link clicked
+    var navLinks = navMenu.querySelectorAll("a");
+    for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].addEventListener("click", function() {
             navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
         });
-    });
-}
+    }
 
-
-// ================= SMOOTH SCROLL FOR ANCHOR LINKS =================
-document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener("click", function (e) {
-        var href = this.getAttribute("href");
-        if (href !== "#") {
-            var target = document.querySelector(href);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({
-                    behavior: "smooth"
+    // mobile dropdown toggle
+    var dropdowns = navMenu.querySelectorAll("li.dropdown");
+    for (var d = 0; d < dropdowns.length; d++) {
+        (function(dd) {
+            var trigger = dd.querySelector("a");
+            if (trigger) {
+                trigger.addEventListener("click", function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        dd.classList.toggle("active");
+                    }
                 });
             }
-        }
-    });
-});
-
-
-// ================= SCROLL TO TOP BUTTON =================
-var topBtn = document.createElement("button");
-
-topBtn.innerHTML = "&#8593;";
-topBtn.id = "topBtn";
-document.body.appendChild(topBtn);
-
-topBtn.style.position = "fixed";
-topBtn.style.right = "20px";
-topBtn.style.bottom = "20px";
-topBtn.style.width = "50px";
-topBtn.style.height = "50px";
-topBtn.style.border = "none";
-topBtn.style.borderRadius = "50%";
-topBtn.style.background = "#2F8F83";
-topBtn.style.color = "#fff";
-topBtn.style.fontSize = "22px";
-topBtn.style.cursor = "pointer";
-topBtn.style.display = "none";
-topBtn.style.zIndex = "999";
-
-window.addEventListener("scroll", function () {
-    if (window.scrollY > 300) {
-        topBtn.style.display = "block";
-    } else {
-        topBtn.style.display = "none";
+        })(dropdowns[d]);
     }
-});
-
-topBtn.addEventListener("click", function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-
-// ================= CARD HOVER EFFECTS =================
-var cards = document.querySelectorAll(".card");
-
-cards.forEach(function (card) {
-    card.addEventListener("mouseenter", function () {
-        card.style.transform = "translateY(-10px) scale(1.03)";
-        card.style.transition = ".3s";
-    });
-
-    card.addEventListener("mouseleave", function () {
-        card.style.transform = "translateY(0)";
-    });
-});
-
-
-// ================= SECTION FADE-IN ON SCROLL =================
-var sections = document.querySelectorAll("section");
-
-if (sections.length > 0) {
-    var fadeObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
-        });
-    }, {
-        threshold: 0.15
-    });
-
-    sections.forEach(function (section) {
-        section.style.opacity = "0";
-        section.style.transform = "translateY(60px)";
-        section.style.transition = ".8s";
-        fadeObserver.observe(section);
-    });
 }
 
-
-// ================= BOOKING FORM HANDLER =================
+// booking form validation
 var bookingForm = document.getElementById("bookingForm");
 
 if (bookingForm) {
-    bookingForm.addEventListener("submit", function (e) {
+    bookingForm.addEventListener("submit", function(e) {
         e.preventDefault();
 
-        var name = this.querySelector('input[type="text"]').value;
-        var email = this.querySelector('input[type="email"]').value;
+        var name = document.getElementById("bookName");
+        var email = document.getElementById("bookEmail");
+        var phone = document.getElementById("bookPhone");
+        var pkg = document.getElementById("bookPkg");
+        var date = document.getElementById("bookDate");
+        var travelers = document.getElementById("bookTravelers");
+        var msg = document.getElementById("bookMsg");
+        var valid = true;
 
-        if (name && email) {
-            alert("Thank you, " + name + "! Your booking request has been submitted successfully. We will contact you at " + email + " shortly.");
-            this.reset();
-        } else {
-            alert("Please fill in all required fields.");
+        // reset all errors
+        var allErrors = bookingForm.querySelectorAll(".error-msg");
+        var allFields = bookingForm.querySelectorAll("input, select, textarea");
+        for (var i = 0; i < allErrors.length; i++) {
+            allErrors[i].classList.remove("visible");
+        }
+        for (var j = 0; j < allFields.length; j++) {
+            allFields[j].classList.remove("error");
+        }
+
+        function showError(field, errorSpan) {
+            field.classList.add("error");
+            errorSpan.classList.add("visible");
+            valid = false;
+        }
+
+        // check name
+        if (name && name.value.trim().length < 2) {
+            showError(name, name.nextElementSibling);
+        }
+
+        // check email format
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email && !emailPattern.test(email.value.trim())) {
+            showError(email, email.nextElementSibling);
+        }
+
+        // check phone
+        if (phone && phone.value.replace(/\D/g, "").length < 7) {
+            showError(phone, phone.nextElementSibling);
+        }
+
+        // check package
+        if (pkg && pkg.value === "") {
+            showError(pkg, pkg.nextElementSibling);
+        }
+
+        // check date
+        if (date && date.value === "") {
+            showError(date, date.nextElementSibling);
+        } else if (date && date.value) {
+            var selectedDate = new Date(date.value);
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (selectedDate < today) {
+                showError(date, date.nextElementSibling);
+            }
+        }
+
+        // check travelers
+        var travelersVal = parseInt(travelers.value);
+        if (isNaN(travelersVal) || travelersVal < 1 || travelersVal > 50) {
+            showError(travelers, travelers.nextElementSibling);
+        }
+
+        // check message
+        if (msg && msg.value.trim().length === 0) {
+            showError(msg, msg.nextElementSibling);
+        }
+
+        if (valid) {
+            alert("Thank you! Your booking request has been submitted. We will contact you shortly.");
+            bookingForm.reset();
         }
     });
+
+    // clear error when user types
+    var formInputs = bookingForm.querySelectorAll("input, select, textarea");
+    for (var k = 0; k < formInputs.length; k++) {
+        formInputs[k].addEventListener("input", function() {
+            this.classList.remove("error");
+            var errSpan = this.nextElementSibling;
+            if (errSpan && errSpan.classList.contains("error-msg")) {
+                errSpan.classList.remove("visible");
+            }
+        });
+    }
 }
 
-
-// ================= SEARCH BUTTON HANDLER =================
+// search button
 var searchBtn = document.getElementById("searchBtn");
-
 if (searchBtn) {
-    searchBtn.addEventListener("click", function () {
+    searchBtn.addEventListener("click", function() {
         var searchBox = document.getElementById("heroSearch");
-        var inputs = searchBox.querySelectorAll("input");
-        var destination = inputs[0].value;
-
-        if (destination) {
-            alert("Searching for trips to: " + destination + ". We will show you the best packages soon!");
+        if (!searchBox) return;
+        var input = searchBox.querySelector("input");
+        if (!input) return;
+        var dest = input.value.trim();
+        if (dest) {
+            alert("Searching for trips to: " + dest);
         } else {
             alert("Please enter a destination to search.");
         }
     });
 }
 
+// newsletter subscribe
+var nlBtns = document.querySelectorAll(".newsletter button");
+for (var n = 0; n < nlBtns.length; n++) {
+    nlBtns[n].addEventListener("click", function() {
+        var emailInput = this.previousElementSibling;
+        var email = emailInput.value.trim();
 
-// ================= NEWSLETTER HANDLER =================
-var newsletterBtns = document.querySelectorAll(".newsletter button");
-
-newsletterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        var newsletter = this.closest(".newsletter");
-        var emailInput = newsletter.querySelector('input[type="email"]');
-        var email = emailInput.value;
-
-        if (email && email.includes("@")) {
-            alert("Thank you! You have subscribed with: " + email);
-            emailInput.value = "";
-        } else {
-            alert("Please enter a valid email address.");
+        // remove old error
+        emailInput.classList.remove("error");
+        var oldErr = emailInput.nextElementSibling;
+        if (oldErr && oldErr.classList.contains("error-msg")) {
+            oldErr.classList.remove("visible");
         }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "" || !emailPattern.test(email)) {
+            emailInput.classList.add("error");
+            if (!oldErr || !oldErr.classList.contains("error-msg")) {
+                var errSpan = document.createElement("span");
+                errSpan.className = "error-msg";
+                errSpan.textContent = "Please enter a valid email";
+                emailInput.parentNode.insertBefore(errSpan, emailInput.nextSibling);
+                oldErr = errSpan;
+            }
+            oldErr.classList.add("visible");
+            return;
+        }
+
+        alert("Thank you! You have subscribed with: " + email);
+        emailInput.value = "";
     });
-});
+}
